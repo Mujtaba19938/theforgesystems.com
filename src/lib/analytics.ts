@@ -1,5 +1,5 @@
-// Google Analytics 4. Turned on by setting VITE_GA_MEASUREMENT_ID (e.g. in
-// Vercel > Project > Settings > Environment Variables) and redeploying.
+// Google Analytics 4 (property "ForgeSystems Website"). The measurement ID is
+// public by design. VITE_GA_MEASUREMENT_ID overrides it if set.
 
 declare global {
   interface Window {
@@ -8,10 +8,16 @@ declare global {
   }
 }
 
-const GA_ID = import.meta.env.VITE_GA_MEASUREMENT_ID
+const GA_ID = import.meta.env.VITE_GA_MEASUREMENT_ID || 'G-B1K9SGSSKH'
+
+// Only count visits on the real site, not localhost or Vercel preview URLs.
+function isProductionHost() {
+  const host = window.location.hostname
+  return host === 'theforgesystems.com' || host.endsWith('.theforgesystems.com')
+}
 
 export function initAnalytics() {
-  if (!GA_ID || typeof window === 'undefined') return
+  if (typeof window === 'undefined' || !GA_ID || !isProductionHost()) return
 
   const script = document.createElement('script')
   script.async = true
@@ -31,7 +37,7 @@ export function initAnalytics() {
 }
 
 function track(event: string, params: Record<string, string>) {
-  if (GA_ID && window.gtag) window.gtag('event', event, params)
+  if (window.gtag) window.gtag('event', event, params)
 }
 
 // One listener for the whole page: counts clicks on booking and email links
