@@ -724,6 +724,54 @@ function PilotSection() {
 }
 
 /* ---------------------------------- */
+/* FAQ                                */
+/* ---------------------------------- */
+
+// Keep these in sync with the FAQPage schema in index.html: Google only uses
+// FAQ markup when the same questions and answers are visible on the page.
+const FAQS = [
+  {
+    q: 'How much does an MVP cost?',
+    a: 'MVPs start from $3,000. You get one written, fixed price after a free 20-minute call, before any work starts.',
+  },
+  {
+    q: 'How long does it take to build an MVP?',
+    a: 'Most MVPs take 4 to 6 weeks: one week for scope and design, about four weeks of building with weekly demos, then launch.',
+  },
+  {
+    q: 'What does ForgeSystems build?',
+    a: 'Web apps, mobile apps, AI automation such as chatbots and workflows, and websites and online stores for founders and small businesses.',
+  },
+]
+
+function FaqSection() {
+  return (
+    <section id="faq" className="bg-black border-t border-white/10 px-6 sm:px-8 py-20 sm:py-24">
+      <div className="max-w-3xl mx-auto">
+        <h2 className="text-4xl md:text-5xl text-white leading-tight">
+          Common <span className="italic">questions</span>
+        </h2>
+        <div className="mt-10 divide-y divide-white/10 border-y border-white/10" style={{ fontFamily: SANS }}>
+          {FAQS.map((f) => (
+            <details key={f.q} className="group py-5" open>
+              <summary
+                className={`flex cursor-pointer list-none items-center justify-between gap-4 text-base sm:text-lg text-cream rounded ${FOCUS}`}
+              >
+                <h3>{f.q}</h3>
+                <span className="text-white/60 transition-transform group-open:rotate-45" aria-hidden>
+                  +
+                </span>
+              </summary>
+              <p className="mt-3 text-sm sm:text-base text-white/75 leading-relaxed">{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+/* ---------------------------------- */
 /* Closing CTA                        */
 /* ---------------------------------- */
 
@@ -857,6 +905,7 @@ export default function App() {
       <SolutionSection />
       <CtaSection />
       <WorkSection />
+      <FaqSection />
       <ClosingSection />
       <Footer />
     </main>
